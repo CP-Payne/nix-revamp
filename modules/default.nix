@@ -15,6 +15,7 @@
     ./tools/ios.nix
     ./tools/intercept.nix
     ./tools/network.nix
+    ./tools/wireguard.nix
 
     ./profiles/mobile.nix
   ];

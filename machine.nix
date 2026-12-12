@@ -37,6 +37,7 @@
   # 6. Fine-tune: turn individual tools on or off
   # my.tools.ios.enable = false;
   # my.tools.android-emulator.enable = true;
+  # my.tools.wireguard.enable = false;  # on with the mobile profile; reads /etc/wireguard/mobile.conf
 
   # 7. One-off extras that don't need a module
   environment.systemPackages = with pkgs; [

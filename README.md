@@ -34,7 +34,7 @@ modules/                     standard modules, each behind a my.* flag
   default.nix                imports every standard module
   core/                      always on: user, Home Manager, base tools
   desktop/                   kde.nix, i3.nix, audio.nix
-  tools/                     android, android-emulator, ios, intercept, network
+  tools/                     android, android-emulator, ios, intercept, network, wireguard
   profiles/                  mobile.nix: switches on a bundle of tools
 
 custom/                      your own modules: no flag, importing = on
@@ -45,7 +45,7 @@ custom/                      your own modules: no flag, importing = on
 | Option | What it does |
 |---|---|
 | `my.user.name` / `.description` / `.initialPassword` | Primary account |
-| `my.profiles.mobile.enable` | Android + iOS + intercept + network tools |
+| `my.profiles.mobile.enable` | Android + iOS + intercept + network tools + WireGuard (`mobile` interface) |
 | `my.desktop.kde.enable` | KDE Plasma 6 |
 | `my.desktop.i3.enable` | i3 (both desktops can be on; pick at login) |
 | `my.desktop.audio.enable` | PipeWire (on by default with a desktop) |
@@ -53,6 +53,7 @@ custom/                      your own modules: no flag, importing = on
 | `my.tools.ios.enable` | usbmuxd, libimobiledevice, ideviceinstaller, ifuse |
 | `my.tools.intercept.enable` | Burp Suite Community, mitmproxy |
 | `my.tools.network.enable` | Wireshark/tshark, nmap, tcpdump, OpenVPN, WireGuard, socat, netcat, proxychains-ng |
+| `my.tools.wireguard.enable` / `.interface` / `.configFile` / `.autostart` | WireGuard from a root-only `.conf` on the machine (default `/etc/wireguard/wg0.conf`, not started at boot) |
 | `my.tools.android-emulator.enable` | Android Studio + emulator (off by default) |
 
 ## Where things go
@@ -74,6 +75,12 @@ custom/                      your own modules: no flag, importing = on
 4. Open a pull request.
 
 ## Notes
+
+- WireGuard (mobile profile): copy your personal config with
+  `sudo install -D -m 600 -o root -g root mobile.conf /etc/wireguard/mobile.conf`,
+  delete the transferred copy, then `sudo systemctl start wg-quick-mobile`.
+  Outside the profile the interface defaults to `wg0` (`/etc/wireguard/wg0.conf`).
+  Keep your config in a password manager, never in git: it contains private keys.
 
 - QEMU host: in virt-manager, add a virtiofs filesystem with Target path
   `linux-shares`; it appears at `~/Shared` in the VM.
