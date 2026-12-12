@@ -5,6 +5,7 @@
   imports = [
     ./user.nix
     ./home-manager.nix
+    ./fonts.nix
   ];
 
   nix.settings = {

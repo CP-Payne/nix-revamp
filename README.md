@@ -32,8 +32,8 @@ hosts/                       pick ONE in machine.nix
 
 modules/                     standard modules, each behind a my.* flag
   default.nix                imports every standard module
-  core/                      always on: user, Home Manager, base tools
-  desktop/                   kde.nix, i3.nix, audio.nix
+  core/                      always on: user, Home Manager, fonts, base tools
+  desktop/                   kde.nix, gnome.nix, i3.nix, audio.nix
   tools/                     android, android-emulator, ios, intercept, network, wireguard
   profiles/                  mobile.nix: switches on a bundle of tools
 
@@ -47,7 +47,8 @@ custom/                      your own modules: no flag, importing = on
 | `my.user.name` / `.description` / `.initialPassword` | Primary account |
 | `my.profiles.mobile.enable` | Android + iOS + intercept + network tools + WireGuard (`mobile` interface) |
 | `my.desktop.kde.enable` | KDE Plasma 6 |
-| `my.desktop.i3.enable` | i3 (both desktops can be on; pick at login) |
+| `my.desktop.gnome.enable` | GNOME with GDM (not together with KDE) |
+| `my.desktop.i3.enable` | i3 (can be added to KDE or GNOME; pick the session at login) |
 | `my.desktop.audio.enable` | PipeWire (on by default with a desktop) |
 | `my.tools.android.enable` | adb, jadx, apktool, apksigner, Frida, objection, scrcpy |
 | `my.tools.ios.enable` | usbmuxd, libimobiledevice, ideviceinstaller, ifuse |

@@ -30,9 +30,16 @@
   # 4. Profile
   my.profiles.mobile.enable = true;
 
-  # 5. Desktop: one or both (both = choose the session at the login screen)
+  # 5. Desktop: KDE or GNOME, optionally plus i3 (choose the session at login)
   my.desktop.kde.enable = true;
   # my.desktop.i3.enable = true;
+  # my.desktop.gnome.enable = true;   # not together with KDE
+
+  # Monospace font: JetBrains Mono Nerd Font is the default (modules/core/fonts.nix).
+  # Uncomment both lines below to use a different font instead; the default
+  # JetBrains font then won't be used as the monospace font.
+  # fonts.packages = with pkgs; [ nerd-fonts.fira-code ];
+  # fonts.fontconfig.defaultFonts.monospace = [ "FiraCode Nerd Font" ];
 
   # 6. Fine-tune: turn individual tools on or off
   # my.tools.ios.enable = false;

@@ -8,6 +8,7 @@
 
     ./desktop/kde.nix
     ./desktop/i3.nix
+    ./desktop/gnome.nix
     ./desktop/audio.nix
 
     ./tools/android.nix

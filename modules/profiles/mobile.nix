@@ -13,7 +13,7 @@ in
     my.tools.intercept.enable = lib.mkDefault true;
     my.tools.network.enable   = lib.mkDefault true;
 
-    # Mobile team VPN: each person copies their own config to
+    # MobSec VPN: copy config to
     # /etc/wireguard/mobile.conf; nothing starts until that file exists.
     my.tools.wireguard.enable    = lib.mkDefault true;
     my.tools.wireguard.interface = lib.mkDefault "mobile";
