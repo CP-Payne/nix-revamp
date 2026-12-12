@@ -39,5 +39,10 @@
     openssl
     whois
     dnsutils # dig, nslookup
+    file
+    tree
+    zip
+    unzip
+    ripgrep
   ];
 }

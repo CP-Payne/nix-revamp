@@ -46,20 +46,56 @@
   # my.tools.ios.enable = false;
   # my.tools.android-emulator.enable = true;
   # my.tools.wireguard.enable = false;  # on with the mobile profile; reads /etc/wireguard/mobile.conf
+  # my.tools.reversing.enable = false;  # Ghidra, radare2: on with the mobile profile
+  my.tools.docker.enable = true;
 
-  # 7. One-off extras that don't need a module
+  # 7. Development languages
+  my.dev.rust.enable = true;
+  my.dev.go.enable = true;
+  my.dev.python.enable = true;
+
+  # 8. Your apps: editors, terminals, browsers, note taking (personal choice)
+  my.apps.wezterm.enable = true; # WezTerm, using the default monospace font
+  my.apps.vscode.enable = true;  # VS Code with AI features & telemetry off
+
+  # Everything for your user account (Home Manager), in this one block.
+  my.home = {
+    # Git identity (used for commits on this machine)
+    programs.git = {
+      enable = true;
+      settings = {
+        user.name = "Charles";
+        user.email = "charlethical1@gmail.com";
+        init.defaultBranch = "main";
+      };
+    };
+
+    programs.firefox.enable = true;
+
+    # Override the default JDK 17 (from the Android tools) with 21
+    # programs.java.package = pkgs.jdk21;
+
+    home.packages = with pkgs; [
+      neovim
+      ranger
+      google-chrome
+
+      # Note taking: Emacs comes from a custom module (e.g. custom/emacs.nix),
+      # Obsidian from here. Use either, or both.
+      # obsidian
+
+      # One-off extras for your user (the default place for tools)
+    ];
+  };
+
+  # 9. System-level extras (needs root / for every user)
   environment.systemPackages = with pkgs; [
-    # system level (needs root / for every user)
   ];
-  home-manager.users.${config.my.user.name}.home.packages = with pkgs; [
-    # your user only (the default place for tools)
-  ];
-
 
   # Printing
   #services.printing.enable = true;
 
-  # 8. Machine specifics: copy from your generated /etc/nixos/configuration.nix
+  # 10. Machine specifics: copy from your generated /etc/nixos/configuration.nix
   boot.loader.grub.enable = true;
   boot.loader.grub.device = "/dev/sda";
   system.stateVersion = "26.05"; # set at install time; never change it

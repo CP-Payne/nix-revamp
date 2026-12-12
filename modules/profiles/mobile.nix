@@ -12,6 +12,7 @@ in
     my.tools.ios.enable       = lib.mkDefault true;
     my.tools.intercept.enable = lib.mkDefault true;
     my.tools.network.enable   = lib.mkDefault true;
+    my.tools.reversing.enable = lib.mkDefault true;
 
     # MobSec VPN: copy config to
     # /etc/wireguard/mobile.conf; nothing starts until that file exists.

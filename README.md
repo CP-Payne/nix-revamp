@@ -34,7 +34,10 @@ modules/                     standard modules, each behind a my.* flag
   default.nix                imports every standard module
   core/                      always on: user, Home Manager, fonts, base tools
   desktop/                   kde.nix, gnome.nix, i3.nix, audio.nix
-  tools/                     android, android-emulator, ios, intercept, network, wireguard
+  tools/                     android, android-emulator, ios, intercept, network,
+                             wireguard, reversing, docker
+  dev/                       rust, go, python
+  apps/                      wezterm, vscode (personal apps with config)
   profiles/                  mobile.nix: switches on a bundle of tools
 
 custom/                      your own modules: no flag, importing = on
@@ -45,23 +48,33 @@ custom/                      your own modules: no flag, importing = on
 | Option | What it does |
 |---|---|
 | `my.user.name` / `.description` / `.initialPassword` | Primary account |
-| `my.profiles.mobile.enable` | Android + iOS + intercept + network tools + WireGuard (`mobile` interface) |
+| `my.home` | Home Manager config for your user, as one block in `machine.nix` |
+| `my.profiles.mobile.enable` | Android + iOS + intercept + network + reversing tools + WireGuard (`mobile` interface) |
 | `my.desktop.kde.enable` | KDE Plasma 6 |
 | `my.desktop.gnome.enable` | GNOME with GDM (not together with KDE) |
 | `my.desktop.i3.enable` | i3 (can be added to KDE or GNOME; pick the session at login) |
 | `my.desktop.audio.enable` | PipeWire (on by default with a desktop) |
-| `my.tools.android.enable` | adb, jadx, apktool, apksigner, Frida, objection, scrcpy |
+| `my.tools.android.enable` | adb, jadx, apktool, apksigner, Frida, objection, scrcpy, aapt, Bytecode Viewer, JDK 17 (default Java, `JAVA_HOME`) |
 | `my.tools.ios.enable` | usbmuxd, libimobiledevice, ideviceinstaller, ifuse |
 | `my.tools.intercept.enable` | Burp Suite Community, mitmproxy |
 | `my.tools.network.enable` | Wireshark/tshark, nmap, tcpdump, OpenVPN, WireGuard, socat, netcat, proxychains-ng |
 | `my.tools.wireguard.enable` / `.interface` / `.configFile` / `.autostart` | WireGuard from a root-only `.conf` on the machine (default `/etc/wireguard/wg0.conf`, not started at boot) |
 | `my.tools.android-emulator.enable` | Android Studio + emulator (off by default) |
+| `my.tools.reversing.enable` | Ghidra, radare2 |
+| `my.tools.docker.enable` | Docker daemon + `docker` group (group = root-equivalent) |
+| `my.dev.rust.enable` | rustc, cargo, rustfmt, clippy, rust-analyzer |
+| `my.dev.go.enable` | go, gopls, golangci-lint, delve |
+| `my.dev.python.enable` | python3, pipx |
+| `my.apps.wezterm.enable` | WezTerm using the default monospace font |
+| `my.apps.vscode.enable` | VS Code with AI features, telemetry and auto-updates off |
 
 ## Where things go
 
 - **Tools default to the user's profile** (`home-manager.users.<name>.home.packages`).
   Only things that need root go at system level (services, groups, udev, kernel).
-- **One-off extras:** section 7 of `machine.nix`.
+- **Your user's apps and one-off tools:** the `my.home` block in section 8 of
+  `machine.nix` (editors, browsers, note taking: personal choices).
+- **System-level extras:** section 9 of `machine.nix`.
 - **Your own setup** (e.g. an editor config): create `custom/<name>.nix`
   following `custom/example.nix`, add it to `imports` in `machine.nix`,
   `git add`, rebuild.

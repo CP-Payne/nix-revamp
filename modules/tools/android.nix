@@ -13,14 +13,25 @@ in
     # as apksigner) for anyone who enables this module.
     nixpkgs.config.android_sdk.accept_license = true;
 
-    home-manager.users.${user}.home.packages = with pkgs; [
-      android-tools # adb, fastboot
-      jadx
-      apktool
-      apksigner
-      frida-tools   # frida-server on the device must match this version
-      objection
-      scrcpy
-    ];
+    home-manager.users.${user} = {
+      # Java 17 as the user's default JDK: java, keytool, jarsigner on PATH and
+      # JAVA_HOME set. (Burp, jadx and apktool bundle their own runtimes.)
+      programs.java = {
+        enable = true;
+        package = lib.mkDefault pkgs.jdk17; # override in machine.nix (my.home) for another version
+      };
+
+      home.packages = with pkgs; [
+        android-tools   # adb, fastboot
+        jadx
+        apktool
+        apksigner
+        frida-tools     # frida-server on the device must match this version
+        objection
+        scrcpy
+        aapt            # inspect APK manifests/resources
+        bytecode-viewer # Java/Android decompiler front-end
+      ];
+    };
   };
 }

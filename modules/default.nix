@@ -17,6 +17,15 @@
     ./tools/intercept.nix
     ./tools/network.nix
     ./tools/wireguard.nix
+    ./tools/reversing.nix
+    ./tools/docker.nix
+
+    ./dev/rust.nix
+    ./dev/go.nix
+    ./dev/python.nix
+
+    ./apps/wezterm.nix
+    ./apps/vscode.nix
 
     ./profiles/mobile.nix
   ];
