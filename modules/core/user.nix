@@ -1,11 +1,11 @@
-# The primary login account. Other modules read config.mwr.user.name to know
+# The primary login account. Other modules read config.my.user.name to know
 # whose Home Manager profile to install tools into.
 { config, lib, ... }:
 let
-  cfg = config.mwr.user;
+  cfg = config.my.user;
 in
 {
-  options.mwr.user = {
+  options.my.user = {
     name = lib.mkOption {
       type = lib.types.str;
       default = "tester";

@@ -2,11 +2,11 @@
 # device access is handled by a built-in udev rule, so no system config needed.
 { config, lib, pkgs, ... }:
 let
-  cfg  = config.mwr.tools.android;
-  user = config.mwr.user.name;
+  cfg  = config.my.tools.android;
+  user = config.my.user.name;
 in
 {
-  options.mwr.tools.android.enable = lib.mkEnableOption "Android assessment tools";
+  options.my.tools.android.enable = lib.mkEnableOption "Android assessment tools";
 
   config = lib.mkIf cfg.enable {
     # Accepts Google's Android SDK licence (needed by SDK-derived packages such

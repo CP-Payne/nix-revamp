@@ -2,9 +2,9 @@
 #  machine.nix: THE file you edit.
 #
 #  Read it top to bottom: hardware, host, your own modules, user, profile,
-#  flags, extras. Browse modules/ to see every available mwr.* option.
+#  flags, extras. Browse modules/ to see every available my.* option.
 #
-#  After any change:  git add -A && sudo nixos-rebuild switch --flake .#mwr
+#  After any change:  git add -A && sudo nixos-rebuild switch --flake .#nixos
 # ============================================================================
 { config, pkgs, ... }:
 {
@@ -14,6 +14,7 @@
 
     # 1. Host: pick ONE
     ./hosts/virtualbox
+    # ./hosts/qemu
     # ./hosts/laptop
 
     # 2. Your own modules (see custom/example.nix): add a line, rebuild, done
@@ -21,27 +22,27 @@
   ];
 
   # 3. Who you are
-  mwr.user.name = "charles";
-  mwr.user.description = "Charles";
+  my.user.name = "charles";
+  my.user.description = "Charles";
   # Only used when the account is first created; change it with `passwd`.
-  # mwr.user.initialPassword = "changeme";
+  # my.user.initialPassword = "changeme";
 
   # 4. Profile
-  mwr.profiles.mobile.enable = true;
+  my.profiles.mobile.enable = true;
 
   # 5. Desktop: one or both (both = choose the session at the login screen)
-  mwr.desktop.kde.enable = true;
-  # mwr.desktop.i3.enable = true;
+  my.desktop.kde.enable = true;
+  # my.desktop.i3.enable = true;
 
   # 6. Fine-tune: turn individual tools on or off
-  # mwr.tools.ios.enable = false;
-  # mwr.tools.android-emulator.enable = true;
+  # my.tools.ios.enable = false;
+  # my.tools.android-emulator.enable = true;
 
   # 7. One-off extras that don't need a module
   environment.systemPackages = with pkgs; [
     # system level (needs root / for every user)
   ];
-  home-manager.users.${config.mwr.user.name}.home.packages = with pkgs; [
+  home-manager.users.${config.my.user.name}.home.packages = with pkgs; [
     # your user only (the default place for tools)
   ];
 

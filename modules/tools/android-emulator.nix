@@ -2,11 +2,11 @@
 # only works with nested virtualisation. Off unless switched on explicitly.
 { config, lib, pkgs, ... }:
 let
-  cfg  = config.mwr.tools.android-emulator;
-  user = config.mwr.user.name;
+  cfg  = config.my.tools.android-emulator;
+  user = config.my.user.name;
 in
 {
-  options.mwr.tools.android-emulator.enable =
+  options.my.tools.android-emulator.enable =
     lib.mkEnableOption "Android Studio and the emulator";
 
   config = lib.mkIf cfg.enable {

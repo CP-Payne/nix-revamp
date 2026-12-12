@@ -32,5 +32,11 @@
     curl
     wget
     git
+
+    # General utilities every machine should have
+    rsync
+    openssl
+    whois
+    dnsutils # dig, nslookup
   ];
 }

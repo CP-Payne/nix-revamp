@@ -5,7 +5,7 @@
 # imports list in machine.nix. Remember `git add` before rebuilding.
 { config, pkgs, ... }:
 let
-  user = config.mwr.user.name;
+  user = config.my.user.name;
 in
 {
   # System level: only for things that need root (services, groups, fonts...)

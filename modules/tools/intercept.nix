@@ -1,11 +1,11 @@
 # Intercepting proxies, shared by the mobile (and later web) profiles.
 { config, lib, pkgs, ... }:
 let
-  cfg  = config.mwr.tools.intercept;
-  user = config.mwr.user.name;
+  cfg  = config.my.tools.intercept;
+  user = config.my.user.name;
 in
 {
-  options.mwr.tools.intercept.enable =
+  options.my.tools.intercept.enable =
     lib.mkEnableOption "intercepting proxies (Burp Suite, mitmproxy)";
 
   config = lib.mkIf cfg.enable {

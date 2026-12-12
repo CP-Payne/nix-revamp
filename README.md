@@ -1,6 +1,6 @@
 # nix-revamp
 
-MWR NixOS configuration. One repo, one file to edit: `machine.nix`.
+NixOS configuration. One repo, one file to edit: `machine.nix`.
 
 ## Quick start
 
@@ -14,7 +14,7 @@ MWR NixOS configuration. One repo, one file to edit: `machine.nix`.
    `hardware-configuration.nix`:
    `git add -A`
 6. Build and switch:
-   `sudo nixos-rebuild switch --flake .#mwr`
+   `sudo nixos-rebuild switch --flake .#nixos`
 
 To update later: `git pull`, then rebuild.
 
@@ -26,14 +26,15 @@ machine.nix                  THE file you edit
 hardware-configuration.nix   yours: copied from /etc/nixos (not in the repo)
 
 hosts/                       pick ONE in machine.nix
-  virtualbox/                VM on a hypervisor
+  virtualbox/                VM on VirtualBox
+  qemu/                      VM on QEMU/KVM (virt-manager)
   laptop/                    bare metal (training)
 
-modules/                     standard modules, each behind an mwr.* flag
+modules/                     standard modules, each behind a my.* flag
   default.nix                imports every standard module
   core/                      always on: user, Home Manager, base tools
   desktop/                   kde.nix, i3.nix, audio.nix
-  tools/                     android, android-emulator, ios, intercept
+  tools/                     android, android-emulator, ios, intercept, network
   profiles/                  mobile.nix: switches on a bundle of tools
 
 custom/                      your own modules: no flag, importing = on
@@ -43,15 +44,16 @@ custom/                      your own modules: no flag, importing = on
 
 | Option | What it does |
 |---|---|
-| `mwr.user.name` / `.description` / `.initialPassword` | Primary account |
-| `mwr.profiles.mobile.enable` | Android + iOS + intercept tools |
-| `mwr.desktop.kde.enable` | KDE Plasma 6 |
-| `mwr.desktop.i3.enable` | i3 (both desktops can be on; pick at login) |
-| `mwr.desktop.audio.enable` | PipeWire (on by default with a desktop) |
-| `mwr.tools.android.enable` | adb, jadx, apktool, apksigner, Frida, objection, scrcpy |
-| `mwr.tools.ios.enable` | usbmuxd, libimobiledevice, ideviceinstaller, ifuse |
-| `mwr.tools.intercept.enable` | Burp Suite Community, mitmproxy |
-| `mwr.tools.android-emulator.enable` | Android Studio + emulator (off by default) |
+| `my.user.name` / `.description` / `.initialPassword` | Primary account |
+| `my.profiles.mobile.enable` | Android + iOS + intercept + network tools |
+| `my.desktop.kde.enable` | KDE Plasma 6 |
+| `my.desktop.i3.enable` | i3 (both desktops can be on; pick at login) |
+| `my.desktop.audio.enable` | PipeWire (on by default with a desktop) |
+| `my.tools.android.enable` | adb, jadx, apktool, apksigner, Frida, objection, scrcpy |
+| `my.tools.ios.enable` | usbmuxd, libimobiledevice, ideviceinstaller, ifuse |
+| `my.tools.intercept.enable` | Burp Suite Community, mitmproxy |
+| `my.tools.network.enable` | Wireshark/tshark, nmap, tcpdump, OpenVPN, WireGuard, socat, netcat, proxychains-ng |
+| `my.tools.android-emulator.enable` | Android Studio + emulator (off by default) |
 
 ## Where things go
 
@@ -64,14 +66,17 @@ custom/                      your own modules: no flag, importing = on
 
 ## Contributing a standard module
 
-1. Write `modules/<category>/<name>.nix` with an `mwr.<category>.<name>.enable`
+1. Write `modules/<category>/<name>.nix` with a `my.<category>.<name>.enable`
    option, following an existing module (e.g. `modules/tools/ios.nix`).
 2. Add one line to `modules/default.nix`.
-3. If it belongs in a profile, add `mwr.tools.<name>.enable = lib.mkDefault true;`
+3. If it belongs in a profile, add `my.tools.<name>.enable = lib.mkDefault true;`
    to that profile.
 4. Open a pull request.
 
 ## Notes
+
+- QEMU host: in virt-manager, add a virtiofs filesystem with Target path
+  `linux-shares`; it appears at `~/Shared` in the VM.
 
 - Enabling Android tooling accepts Google's Android SDK licence on your behalf
   (`nixpkgs.config.android_sdk.accept_license`).

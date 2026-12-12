@@ -1,7 +1,7 @@
 # Shared Home Manager settings. Home Manager itself is imported in flake.nix.
 { config, lib, ... }:
 let
-  user = config.mwr.user.name;
+  user = config.my.user.name;
 in
 {
   home-manager = {

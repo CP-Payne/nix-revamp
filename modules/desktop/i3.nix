@@ -2,11 +2,11 @@
 # SDDM is used and i3 appears as a session choice.
 { config, lib, pkgs, ... }:
 let
-  cfg  = config.mwr.desktop.i3;
-  user = config.mwr.user.name;
+  cfg  = config.my.desktop.i3;
+  user = config.my.user.name;
 in
 {
-  options.mwr.desktop.i3.enable = lib.mkEnableOption "i3 window manager";
+  options.my.desktop.i3.enable = lib.mkEnableOption "i3 window manager";
 
   config = lib.mkIf cfg.enable {
     services.xserver.enable = true;
@@ -15,6 +15,6 @@ in
     # i3's default config opens a terminal with $mod+Enter; make sure one exists.
     home-manager.users.${user}.home.packages = with pkgs; [ alacritty ];
 
-    mwr.desktop.audio.enable = lib.mkDefault true;
+    my.desktop.audio.enable = lib.mkDefault true;
   };
 }
