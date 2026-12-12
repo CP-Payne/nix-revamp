@@ -18,6 +18,7 @@
     # ./hosts/laptop
 
     # 2. Your own modules (see custom/example.nix): add a line, rebuild, done
+    ./custom/shell.nix
     # ./custom/example.nix
   ];
 
@@ -53,6 +54,10 @@
   home-manager.users.${config.my.user.name}.home.packages = with pkgs; [
     # your user only (the default place for tools)
   ];
+
+
+  # Printing
+  #services.printing.enable = true;
 
   # 8. Machine specifics: copy from your generated /etc/nixos/configuration.nix
   boot.loader.grub.enable = true;
